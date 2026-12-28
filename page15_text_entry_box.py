@@ -1,27 +1,32 @@
-from tkinter import*
 import tkinter as tk
-root=None
-entryBox=None 
+
+root = None
+entry_box = None
+label = None
+
 def button_pushed():
-  global entryBox
-  txt=entryBox.get()
-  print("The text is %s "%(txt))
-def createBox(Parent):
-	global entryBox
-	entryBox=Entry(Parent) 
-	entryBox.pack()   
+    txt = entry_box.get()
+    print("The text is %s" % txt)
+    label.config(text=txt)
+
+def create_box(parent):
+    global entry_box
+    entry_box = tk.Entry(parent)
+    entry_box.pack()
+
 def main():
-	 global root
-	 root = Tk() 
-	 myButton=Button(root, text="Show Text",command=button_pushed)
-	 myButton.pack()
-	 createBox(root)
-	 root.geometry("300x300")
-	 root.mainloop()
-    
-     
-     
+    global root, label
+    root = tk.Tk()
+    root.geometry("300x300")
+
+    create_box(root)
+
+    my_button = tk.Button(root, text="Show Text", command=button_pushed)
+    my_button.pack()
+
+    label = tk.Label(root, text="")
+    label.pack()
+
+    root.mainloop()
 
 main()
-
-
